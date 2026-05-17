@@ -1,0 +1,33 @@
+BEGIN
+  setup_serial(115200)
+  wait_for_user_input()
+  startBuffer = read_user_input()
+
+  initialize_SIM()
+  if SIM_initialized then
+    print("Sim initialized")
+  end if
+
+  destinationNumber = get_SMS_number()
+
+  loop
+    prompt("Enter message:")
+    message = read_user_input()
+
+    prepare_message_for_LSMS(message)
+
+    prompt("Confirm send SMS? (Yes/No)")
+    confirmReply = read_user_input()
+
+    if confirmReply == "Yes" then
+      send_SMS(destinationNumber, message)
+      print("SMS sent")
+    else
+      print("SMS is not sent")
+    end if
+
+    if send_failed then
+      handle_failure()
+    end if
+  end loop
+END
